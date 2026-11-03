@@ -1,0 +1,223 @@
+2.5.4 3.1.0
+[3400.0, 2900.0, 1800.0, 1500.0]
+{'Homo': 4, 'Paranthropus': 12, 'Kenyanthropus': 13}
+0 cranium
+1 molar
+2 femur
+KNM-ER 1470 cranium
+KNM-ER 406 molar
+KNM-WT 15000 femur
+Elements: ('mandible', 'molar')
+Details: {'taxon': 'Paranthropus boisei', 'age_ma': 2.3}
+[('KNM-ER 406', 1.7), ('KNM-ER 1470', 1.9), ('KNM-WT 17000', 2.5)]
+float64
+(10,)
+1
+[4200. 3900. 3400. 2900. 2500. 2300. 1900. 1800. 1600. 1500.]
+[14.1 13.2  2.1]
+[13.2 14.9 11.7 15.2 12.4]
+[14.34 13.48  2.26]
+[5.45710546 6.02162769 4.81456125 6.12771482 5.09705797]
+[2.5 2.3 1.9 1.8]
+[4.2 2.5 1.5]
+[4.2 3.9 1.6 1.5]
+142
+410
+Koobi Fora    410
+Ileret        265
+Kanapoi       142
+Nachukui      120
+dtype: int64
+<class 'pandas.DataFrame'>
+RangeIndex: 10 entries, 0 to 9
+Data columns (total 5 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   specimen_id  10 non-null     str    
+ 1   taxon        10 non-null     str    
+ 2   locality     10 non-null     str    
+ 3   age_ma       10 non-null     float64
+ 4   element      10 non-null     str    
+dtypes: float64(1), str(4)
+memory usage: 532.0 bytes
+          age_ma
+count  10.000000
+mean    2.490000
+std     1.076465
+min     1.500000
+25%     1.725000
+50%     1.900000
+75%     3.550000
+max     4.100000
+  specimen_id    locality  age_ma
+6     OTB-107  Koobi Fora     1.9
+7     OTB-108      Ileret     1.5
+8     OTB-109  Koobi Fora     1.7
+  specimen_id             taxon   locality
+0     OTB-101  Australopithecus    Kanapoi
+1     OTB-102  Australopithecus  Allia Bay
+2     OTB-103  Australopithecus    Kanapoi
+  specimen_id             taxon    locality  ...   element  age_ka        epoch
+0     OTB-101  Australopithecus     Kanapoi  ...  mandible  4100.0     Pliocene
+1     OTB-102  Australopithecus   Allia Bay  ...     tibia  3900.0     Pliocene
+2     OTB-103  Australopithecus     Kanapoi  ...   humerus  4000.0     Pliocene
+3     OTB-104      Paranthropus  Koobi Fora  ...   cranium  1900.0  Pleistocene
+4     OTB-105      Paranthropus      Ileret  ...     molar  1600.0  Pleistocene
+
+[5 rows x 7 columns]
+  specimen_id             taxon    locality  ...   element  age_ka        epoch
+0     OTB-101  Australopithecus     Kanapoi  ...  mandible  4100.0     Pliocene
+2     OTB-103  Australopithecus     Kanapoi  ...   humerus  4000.0     Pliocene
+1     OTB-102  Australopithecus   Allia Bay  ...     tibia  3900.0     Pliocene
+5     OTB-106      Paranthropus     Lomekwi  ...   cranium  2500.0  Pleistocene
+3     OTB-104      Paranthropus  Koobi Fora  ...   cranium  1900.0  Pleistocene
+6     OTB-107              Homo  Koobi Fora  ...   cranium  1900.0  Pleistocene
+9     OTB-110      Paranthropus  Koobi Fora  ...  mandible  1800.0  Pleistocene
+8     OTB-109              Homo  Koobi Fora  ...     molar  1700.0  Pleistocene
+4     OTB-105      Paranthropus      Ileret  ...     molar  1600.0  Pleistocene
+7     OTB-108              Homo      Ileret  ...     femur  1500.0  Pleistocene
+
+[10 rows x 7 columns]
+                  count  mean  min  max
+taxon                                  
+Australopithecus      3  4.00  3.9  4.1
+Homo                  3  1.70  1.5  1.9
+Paranthropus          4  1.95  1.6  2.5
+(1243, 30)
+catalog_number                                    str
+organism_id                                       str
+preparations                                      str
+year                                          float64
+discovered_by                                     str
+continent                                         str
+country                                           str
+state_province                                    str
+region                                            str
+subregion                                         str
+place                                             str
+locality                                          str
+earliest_period_or_lowest_system                  str
+latest_period_or_highest_system                   str
+earliest_epoch_or_lowest_series                   str
+latest_epoch_or_highest_series                    str
+earliest_age_or_lowest_stage                      str
+latest_age_or_highest_stage                       str
+formation                                         str
+member                                            str
+bed                                               str
+scientific_name                                   str
+identification_qualifier                          str
+date_identified                                   str
+verbatim_identification                           str
+verbatim_chronometric_age                         str
+earliest_chronometric_age                     float64
+earliest_chronometric_age_reference_system        str
+latest_chronometric_age                       float64
+latest_chronometric_age_reference_system          str
+dtype: object
+catalog_number                                   0
+organism_id                                      0
+preparations                                     0
+year                                            16
+discovered_by                                  447
+continent                                        0
+country                                          0
+state_province                                   0
+region                                           0
+subregion                                        0
+place                                            0
+locality                                         0
+earliest_period_or_lowest_system               172
+latest_period_or_highest_system                172
+earliest_epoch_or_lowest_series                175
+latest_epoch_or_highest_series                 175
+earliest_age_or_lowest_stage                   182
+latest_age_or_highest_stage                    182
+formation                                        0
+member                                           1
+bed                                            366
+scientific_name                                  0
+identification_qualifier                      1133
+date_identified                                144
+verbatim_identification                          0
+verbatim_chronometric_age                       11
+earliest_chronometric_age                       28
+earliest_chronometric_age_reference_system       0
+latest_chronometric_age                         28
+latest_chronometric_age_reference_system         0
+dtype: int64
+              year  earliest_chronometric_age  latest_chronometric_age
+count  1227.000000                1215.000000              1215.000000
+mean   1981.579462                   2.485296                 2.394937
+std      13.202495                   0.974588                 0.937220
+min    1965.000000                   0.750000                 0.750000
+25%    1971.000000                   1.640000                 1.560000
+50%    1973.000000                   2.090000                 2.020000
+75%    1995.000000                   3.380000                 3.200000
+max    2021.000000                   6.500000                 5.000000
+  catalog_number  ... latest_chronometric_age_reference_system
+0        B 7-39a  ...                                       Ma
+1        B 7-39b  ...                                       Ma
+2        B 7-39c  ...                                       Ma
+3        B 8-14a  ...                                       Ma
+4        B 8-14b  ...                                       Ma
+
+[5 rows x 30 columns]
+scientific_name
+Hominini                                                335
+Australopithecus anamensis Leakey et al., 1995          242
+Paranthropus boisei (Leakey, 1959)                      205
+Homo erectus (Dubois, 1892)                             154
+Homo habilis Leakey, Tobias & Napier, 1964              100
+Homo Linnaeus, 1758                                      91
+Paranthropus aethiopicus (Arambourg & Coppens, 1967)     66
+Australopithecus Dart, 1925                              28
+Paranthropus Broom, 1938                                 20
+Kenyanthropus platyops Leakey et al., 2001                2
+Name: count, dtype: int64
+166 localities in total
+                                     count      mean   min   max
+locality                                                        
+Kanapoi                                179  4.198631  4.12  4.20
+Nachukui, Locality NK-3                 82  1.498537  1.47  1.50
+Ileret, Area 8                          62  1.560968  1.45  1.58
+Koobi Fora, Area 130                    59  1.882712  1.80  1.95
+Ileret, Area 6A                         50  1.629400  1.42  1.64
+Koobi Fora, Area 103                    46  1.625652  1.46  1.65
+Nachukui, Locality LO-5                 44  3.397273  3.36  3.40
+Koobi Fora, Area 105                    43  1.926279  1.87  1.94
+Allia Bay, Area 261-1                   38  4.005263  4.00  4.20
+Koobi Fora, Area 104                    33  1.836364  1.75  1.98
+Koobi Fora, Area 131                    32  2.020312  1.70  2.09
+Ileret, Area 13                         27  2.000370  1.93  2.03
+Ileret, Area 12                         21  1.830000  1.83  1.83
+Koobi Fora, Area 123                    18  1.641111  1.58  1.75
+Type Area, Area 16, Locality OMO 33     18  2.320000  2.32  2.32
+preparations
+Tooth          688
+Postcranium    260
+Cranium        176
+Mandible       119
+Name: count, dtype: int64
+111 of 166 localities have only one taxon
+mean = 2.49 Ma, std = 0.97 Ma
+proportion within 1 SD = 71.36%
+epoch
+Pleistocene    830
+Pliocene       385
+NaN             28
+Name: count, dtype: int64
+epoch        scientific_name                                     
+Pleistocene  Hominini                                                207
+             Paranthropus boisei (Leakey, 1959)                      204
+             Homo erectus (Dubois, 1892)                             153
+             Homo habilis Leakey, Tobias & Napier, 1964              100
+             Homo Linnaeus, 1758                                      83
+             Paranthropus aethiopicus (Arambourg & Coppens, 1967)     63
+             Paranthropus Broom, 1938                                 20
+Pliocene     Australopithecus anamensis Leakey et al., 1995          226
+             Hominini                                                126
+             Australopithecus Dart, 1925                              28
+             Paranthropus aethiopicus (Arambourg & Coppens, 1967)      3
+             Kenyanthropus platyops Leakey et al., 2001                2
+Name: count, dtype: int64
