@@ -1,0 +1,11 @@
+# Python packages used by the loader and the final report.
+# After installing, pin exact versions with:  pip freeze > requirements.txt
+psycopg2-binary
+SQLAlchemy
+pandas
+numpy
+matplotlib
+plotnine
+statsmodels
+patsy
+jupyter
