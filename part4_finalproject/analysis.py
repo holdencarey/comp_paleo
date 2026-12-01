@@ -12,10 +12,13 @@
 #     figures/fig_stations.png       study design map (overview slide)
 #     figures/fig_detection_rate.png most-detected mammals (analysis slide)
 #     figures/fig_accumulation.png   species accumulation + Chao2 (analysis slide)
+#     figures/fig_comparison.png     2026 vs Blake & Loiselle 2014-2017 (analysis slide)
 #     tables/species_table.csv       one row per taxon (report table)
+#     tables/comparison_table.csv    one row per species, both surveys (report table)
 #
-# Question: What terrestrial mammals use the TBS camera grid, and did six
-# weeks of sampling capture the community?
+# Question: What terrestrial mammals use the TBS camera grid, did six weeks of
+# sampling capture the community, and how does it compare with camera-trap
+# surveys of the same forest in 2014-2017 (Blake & Loiselle 2018)?
 
 # %% Imports
 import textwrap
@@ -24,6 +27,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy import stats
 from sqlalchemy import create_engine
 
 from config import DSN   # credentials stay in config.py (never committed)
@@ -32,6 +36,22 @@ from config import DSN   # credentials stay in config.py (never committed)
 INDEPENDENCE_MINUTES = 30   # same species, same station, < 30 min apart = same visit
 N_RANDOMIZATIONS = 500      # random orderings of camera-days for the accumulation curve
 SEED = 2026                 # fixed seed so the figures are identical on every run
+
+# Published comparison: Blake & Loiselle (2018) PeerJ 6:e4241, Table 2 (capture
+# rates, independent images per 100 trap-days, 2014-2017 combined) and Table 1
+# (trap-days per plot). Same 30-minute independence rule as this study.
+BLAKE_FILE = Path("data/raw/blake_loiselle_2018_table.csv")
+BLAKE_TRAP_DAYS = {"harpia": 3707, "puma": 3482}
+# Their names -> the names used in this database (synonyms / taxonomic updates)
+BLAKE_NAME_MAP = {
+    "Pecari tajacu": "Dicotyles tajacu",                # genus name updated
+    "Sciurus igniventris": "Hadrosciurus igniventris",  # genus name updated
+    "Myoprocta prattii": "Myoprocta pratti",            # spelling variant
+    "Cebus albifrons": "Cebus yuracus",                 # Amazonian Ecuador population, split from C. albifrons
+}
+# Large-bodied, hunted ungulates (both camera systems should detect these well)
+UNGULATES = ["Dicotyles tajacu", "Tayassu pecari", "Tapirus terrestris",
+             "Mazama americana", "Mazama nemorivaga", "Mazama zamora"]
 
 FIG_DIR = Path("figures")
 TABLE_DIR = Path("tables")
@@ -295,6 +315,122 @@ fig.savefig(FIG_DIR / "fig_accumulation.png")
 plt.close(fig)
 
 
+# %% [markdown]
+# ### 5.4 Comparison with the same forest in 2014-2017
+#
+# Blake & Loiselle (2018) ran 4 x 4 camera grids (about 200 m spacing, not on
+# trails) on two 1-km2 plots at TBS each January-March, 2014-2017, and used the
+# same 30-minute independence rule. Their capture rates (independent images per
+# 100 trap-days) are therefore on the same scale as this study's detection rates.
+# Their per-species rates are joined to the database results by scientific name.
+#
+# Not controlled: season (Jan-Mar vs Jun-Jul), plot location, years (about a
+# decade apart) and camera model (Reconyx still photos vs video).
+
+# %% Join the published capture rates to this study's species-level results
+blake = pd.read_csv(BLAKE_FILE)
+blake["scientific_name"] = blake["scientific_name"].replace(BLAKE_NAME_MAP)
+blake_trap_days = sum(BLAKE_TRAP_DAYS.values())
+blake["blake_detections"] = (blake["harpia"] * BLAKE_TRAP_DAYS["harpia"]
+                             + blake["puma"] * BLAKE_TRAP_DAYS["puma"]) / 100
+blake["blake_rai"] = 100 * blake["blake_detections"] / blake_trap_days
+
+comparison = (
+    species_level[["scientific_name", "common_name", "detections", "rai"]]
+    .merge(blake[["scientific_name", "common_name", "blake_rai", "blake_detections"]],
+           on="scientific_name", how="outer", suffixes=("", "_blake"))
+)
+comparison["common_name"] = comparison["common_name"].fillna(comparison["common_name_blake"])
+comparison = comparison.drop(columns="common_name_blake").fillna(0)
+comparison["ratio"] = (comparison["rai"] + 0.01) / (comparison["blake_rai"] + 0.01)  # 0.01 avoids /0
+comparison = comparison.sort_values("ratio", ascending=False).reset_index(drop=True)
+comparison.to_csv(TABLE_DIR / "comparison_table.csv", index=False)
+
+# Species composition
+in_ours, in_blake = comparison["detections"] > 0, comparison["blake_rai"] > 0
+n_shared = int((in_ours & in_blake).sum())
+n_only_ours = int((in_ours & ~in_blake).sum())
+n_only_blake = int((~in_ours & in_blake).sum())
+sorensen = 2 * n_shared / (2 * n_shared + n_only_ours + n_only_blake)
+
+# Do the same species tend to be common in both surveys? (rank correlation)
+spearman = stats.spearmanr(comparison["rai"], comparison["blake_rai"])
+
+
+def rate_ratio(k1, t1, k2, t2):
+    """Ratio of two Poisson rates (k1/t1) / (k2/t2) with an exact 95% CI.
+
+    Conditional on the total k1 + k2, k1 is binomial; its exact CI converts to
+    a CI for the rate ratio.
+    """
+    test = stats.binomtest(int(k1), int(k1 + k2), t1 / (t1 + t2))
+    ci = test.proportion_ci(method="exact")
+    to_ratio = lambda p: p / (1 - p) * t2 / t1
+    return dict(ratio=(k1 / t1) / (k2 / t2), lower=to_ratio(ci.low),
+                upper=to_ratio(ci.high), p=test.pvalue)
+
+# Ungulates: this study's genus-level brocket records (Mazama) are included,
+# which can only make the 2026 rate higher, i.e. the comparison conservative
+ungulate_k_ours = int(species_table.loc[
+    species_table["scientific_name"].isin(UNGULATES + ["Mazama"]), "detections"].sum())
+ungulate_k_blake = int(round(blake.loc[
+    blake["scientific_name"].isin(UNGULATES), "blake_detections"].sum()))
+ungulates = rate_ratio(ungulate_k_ours, total_trap_nights, ungulate_k_blake, blake_trap_days)
+ungulate_rai_ours = 100 * ungulate_k_ours / total_trap_nights
+ungulate_rai_blake = 100 * ungulate_k_blake / blake_trap_days
+ungulate_fold = 1 / ungulates["ratio"]
+
+# White-lipped peccary: how many detections would its 2014-2017 rate predict?
+wlp_rate = float(blake.loc[blake["scientific_name"] == "Tayassu pecari", "blake_rai"].iloc[0])
+wlp_expected = wlp_rate * total_trap_nights / 100
+
+print(f"Composition: {n_shared} shared, {n_only_ours} only 2026, {n_only_blake} only 2014-17 "
+      f"(Sorensen = {sorensen:.2f}); Spearman rho = {spearman.statistic:.2f}, "
+      f"p = {spearman.pvalue:.3f}")
+print(f"Ungulates: {ungulate_rai_ours:.1f} vs {ungulate_rai_blake:.1f} per 100 trap-nights; "
+      f"rate ratio {ungulates['ratio']:.2f} (95% CI {ungulates['lower']:.2f}-"
+      f"{ungulates['upper']:.2f}); white-lipped peccary expected {wlp_expected:.0f}, observed 0")
+
+
+# %% Figure: 2026 vs 2014-2017 detection rates, species by species
+plot_df = comparison[(comparison[["rai", "blake_rai"]].max(axis=1) >= 0.5)].iloc[::-1]
+ZERO = 0.01                                   # where "not detected" (0) is drawn on the log axis
+show = lambda v: np.where(v > 0, v, ZERO)     # only true zeros move to the "not detected" position
+y = np.arange(len(plot_df))
+
+fig, ax = plt.subplots(figsize=(9, 7.5))
+for yi, a, b in zip(y, plot_df["blake_rai"], plot_df["rai"]):
+    ax.plot([show(a), show(b)], [yi, yi], color="#c4c4c4", lw=2, zorder=1)
+ax.scatter(show(plot_df["blake_rai"]), y, s=70, color=ORANGE, zorder=2,
+           edgecolor="white", linewidth=1.5, label="2014–2017 (Blake & Loiselle 2018)")
+ax.scatter(show(plot_df["rai"]), y, s=70, color=BLUE, zorder=3,
+           edgecolor="white", linewidth=1.5, label="2026 (this study)")
+ax.set_xscale("log")
+ax.set_xlim(ZERO * 0.7, 60)
+ax.set_xticks([ZERO, 0.1, 1, 10])
+ax.set_xticklabels(["not\ndetected", "0.1", "1", "10"])
+ax.minorticks_off()
+ax.set_yticks(y)
+ax.set_yticklabels(plot_df["common_name"])
+for label, name in zip(ax.get_yticklabels(), plot_df["scientific_name"]):
+    if name in UNGULATES:
+        label.set_fontweight("bold")          # ungulates in bold
+ax.tick_params(axis="y", length=0, labelcolor=INK)
+ax.spines["left"].set_visible(False)
+ax.set_xlabel("Independent detections per 100 trap-nights (log scale)")
+ax.set_title(f"Peccaries, tapir and deer were detected {ungulate_fold:.1f}× less often "
+             "than in 2014–2017", pad=34)               # pad leaves room for the legend
+ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=11,
+          handletextpad=0.3, columnspacing=1.5)
+add_caption(ax, "Species with a rate of at least 0.5 in either survey; ungulates in bold. "
+            "Same 30-minute independence rule and similar grids, but different season "
+            "(Jan–Mar vs Jun–Jul), plots, years and cameras (still photos vs video). "
+            "The large increases in small species (opossum, tamandua, squirrel) most likely "
+            "reflect the cameras, not the animals.")
+fig.savefig(FIG_DIR / "fig_comparison.png")
+plt.close(fig)
+
+
 # %% Figure: study design map (overview slide)
 station_counts = (events.groupby("monitor_id").size()
                   .rename("detections").reset_index())
@@ -335,4 +471,4 @@ fig.savefig(FIG_DIR / "fig_stations.png")
 plt.close(fig)
 
 print("\nSaved:", *sorted(str(p) for p in FIG_DIR.glob("*.png")),
-      TABLE_DIR / "species_table.csv", sep="\n  ")
+      *sorted(str(p) for p in TABLE_DIR.glob("*.csv")), sep="\n  ")
