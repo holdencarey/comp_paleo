@@ -9,3 +9,5 @@ plotnine
 statsmodels
 patsy
 jupyter
+psycopg[binary]
+scipy
