@@ -1,11 +1,11 @@
 # Final Project — Tiputini Camera-Trap Mammals
 
-**Author:** Holden Carey · Computational Paleobiology, UT Austin, Fall 2026
+**Author:** Holden Carey, Computational Paleobiology, UT Austin, Fall 2026
 
 **Question:** What terrestrial mammals use the Tiputini Biodiversity Station (TBS)
 camera grid, and did six weeks of sampling capture the community?
 
-**Data:** 2,169 camera-trap video records from 20 stations at TBS, Ecuador,
+**Data:** Camera trap images from 20 stations at TBS, Ecuador,
 June 7 – July 17, 2026 (see `references.bib`).
 
 ## Rebuild everything
@@ -17,6 +17,7 @@ source .venv/bin/activate
 pip install -r requirements.txt       # first time only
 cp config.example.py config.py        # first time only; never commit config.py
 bash scripts/build_database.sh        # raw CSVs -> PostgreSQL database tiputini_final
+python analysis.py                    # database -> figures/ and tables/
 quarto render final_report.qmd        # -> final_report.html
 ```
 
@@ -29,6 +30,8 @@ quarto render final_report.qmd        # -> final_report.html
 | `scripts/build_database.sh` | Shell script: validate → clean → create DB → build tables → load → report |
 | `scripts/load_tiputini.py` | Python loader called by the shell script (taxonomy cleaning + inserts) |
 | `sql/schema.sql` | Table definitions (PostgreSQL) |
+| `analysis.py` | Loads the data from PostgreSQL and makes the figures and species table |
+| `figures/`, `tables/` | Output of `analysis.py` |
 | `config.example.py` | Template for `config.py` (database connection, no password) |
 | `references.bib` | Data sources and literature |
 | `final_report.qmd` | The report |
