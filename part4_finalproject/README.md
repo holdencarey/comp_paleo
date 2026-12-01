@@ -4,6 +4,7 @@
 
 **Question:** What terrestrial mammals use the Tiputini Biodiversity Station (TBS)
 camera grid, and did six weeks of sampling capture the community? 
+
 **Future question:** What is the frequency, type, and path of human "excursions" at TBS and surrounding areas?
 
 **Data:** Camera trap images from 20 stations at TBS, Ecuador,
