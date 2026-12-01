@@ -61,8 +61,7 @@ TABLE_DIR.mkdir(exist_ok=True)
 # Figure style: large text so slides read from the back of the room
 BLUE, ORANGE, INK, MUTED = "#de9415", "#4a9ea8", "#191919", "#666666"
 plt.rcParams.update({
-    "font.family": "Ubuntu Mono",
-    "font.size": 15, "axes.titlesize": 17, "axes.titleweight": "bold",
+    "font.size": 13, "axes.titlesize": 15, "axes.titleweight": "bold",
     "axes.titlelocation": "left", "axes.labelcolor": INK, "text.color": INK,
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": MUTED,
     "axes.spines.top": False, "axes.spines.right": False,
