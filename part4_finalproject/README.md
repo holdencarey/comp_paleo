@@ -2,8 +2,9 @@
 
 **Author:** Holden Carey, Computational Paleobiology, UT Austin, Fall 2026
 
-**Question:** What terrestrial mammals use the Tiputini Biodiversity Station (TBS)
-camera grid, and did six weeks of sampling capture the community?
+**Question:** What terrestrial mammals use the Tiputini Biodiversity Station (TBS) camera grid, did six weeks of sampling capture the community, and how does the 2026 data compare to Blake and Loiselle's data from 2014-2017?
+
+**Future questions and avenues to explore:** What is the frequency, type, and path of human "excursions" at TBS and surrounding areas? What mammals (beyond terrestrial ones) are sighted during excursions? How are people interacting with said mammals during and post-excursion (e.g., hunting, eating, viewing, capturing, playing, etc)?
 
 **Data:** Camera trap images from 20 stations at TBS, Ecuador,
 June 7 – July 17, 2026 (see `references.bib`).
