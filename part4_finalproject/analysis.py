@@ -408,15 +408,8 @@ for label, name in zip(ax.get_yticklabels(), plot_df["scientific_name"]):
 ax.tick_params(axis="y", length=0, labelcolor=INK)
 ax.spines["left"].set_visible(False)
 ax.set_xlabel("Independent detections per 100 trap-nights (log scale)")
-ax.set_title(f"Peccaries, tapir and deer were detected {ungulate_fold:.1f}× less often "
-             "than in 2014–2017", pad=34)               # pad leaves room for the legend
 ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=11,
           handletextpad=0.3, columnspacing=1.5)
-add_caption(ax, "Species with a rate of at least 0.5 in either survey; ungulates in bold. "
-            "Same 30-minute independence rule and similar grids, but different season "
-            "(Jan–Mar vs Jun–Jul), plots, years and cameras (still photos vs video). "
-            "The large increases in small species (opossum, tamandua, squirrel) most likely "
-            "reflect the cameras, not the animals.")
 fig.savefig(FIG_DIR / "fig_comparison.png")
 plt.close(fig)
 
