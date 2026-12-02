@@ -188,13 +188,8 @@ ax.barh(labels, fig_rate["rai"], color=BLUE, height=0.7)
 for y, value in enumerate(fig_rate["rai"]):
     ax.text(value + 0.3, y, f"{value:.1f}", va="center", color=MUTED, fontsize=11)
 ax.set_xlabel("Independent detections per 100 trap-nights")
-ax.set_title(f"The {top['common_name'].lower()} is detected most often: "
-             f"{top['rai']:.0f} per 100 trap-nights")
 ax.tick_params(axis="y", length=0, labelcolor=INK)
 ax.spines["left"].set_visible(False)
-add_caption(ax, f"Top 12 of {len(species_table)} taxa. {total_trap_nights} trap-nights at "
-         f"{n_stations} stations, {survey_start} to {survey_end}. "
-         "Records not identified to species are shown with their scientific group.")
 fig.savefig(FIG_DIR / "fig_detection_rate.png")
 plt.close(fig)
 
@@ -306,11 +301,6 @@ ax.set_ylim(0, max(richness["upper"], curve_hi.max()) * 1.08)
 ax.set_xlabel("Sampling effort (camera-days)")
 ax.set_ylabel("Mammal species detected")
 curve_trend = "the curve is still rising" if slope_last100 >= 0.5 else "the curve is levelling off"
-ax.set_title(f"Six weeks found about {pct_detected:.0f}% of the estimated species, "
-             f"and {curve_trend}")
-add_caption(ax, f"Blue: mean of {N_RANDOMIZATIONS} random orderings of camera-days, "
-         "band = 95% of orderings. Orange: bias-corrected Chao2 with 95% CI. "
-         "Species-level records only.")
 fig.savefig(FIG_DIR / "fig_accumulation.png")
 plt.close(fig)
 
@@ -437,7 +427,7 @@ station_counts = (events.groupby("monitor_id").size()
 stations = (effort.drop_duplicates("monitor_id")
             .merge(station_counts, on="monitor_id", how="left")
             .fillna({"detections": 0}))
-# Metres east/north of the south-west corner of the grid
+# Meters east/north of the south-west corner of the grid
 stations["east_m"] = stations["utm_x"] - stations["utm_x"].min()
 stations["north_m"] = stations["utm_y"] - stations["utm_y"].min()
 
@@ -461,12 +451,9 @@ ax.legend(title="Independent\ndetections", frameon=False, labelspacing=1.6,
           borderpad=1, loc="center left", bbox_to_anchor=(1.0, 0.5))
 ax.set_aspect("equal")
 ax.margins(0.12)
-ax.set_xlabel("Metres east")
-ax.set_ylabel("Metres north")
-ax.set_title(f"{n_stations} camera stations about {spacing_m:.0f} m apart, "
-             f"{total_trap_nights} trap-nights")
-add_caption(ax, f"Tiputini Biodiversity Station, Ecuador, {survey_start} to {survey_end}. "
-         "Point size = independent mammal detections at that station.")
+ax.set_xlabel("Meters east")
+ax.set_ylabel("Meters north")
+add_caption(ax, "Point size = independent mammal detections at that station.")
 fig.savefig(FIG_DIR / "fig_stations.png")
 plt.close(fig)
 
