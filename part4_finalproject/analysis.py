@@ -394,7 +394,7 @@ for yi, a, b in zip(y, plot_df["blake_rai"], plot_df["rai"]):
 ax.scatter(show(plot_df["blake_rai"]), y, s=70, color=ORANGE, zorder=2,
            edgecolor="white", linewidth=1.5, label="2014–2017 (Blake & Loiselle 2018)")
 ax.scatter(show(plot_df["rai"]), y, s=70, color=BLUE, zorder=3,
-           edgecolor="white", linewidth=1.5, label="2026 (this study)")
+           edgecolor="white", linewidth=1.5, label="2026 (Jaworski 2026)")
 ax.set_xscale("log")
 ax.set_xlim(ZERO * 0.7, 60)
 ax.set_xticks([ZERO, 0.1, 1, 10])
